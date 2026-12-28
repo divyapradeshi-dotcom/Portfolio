@@ -6,8 +6,13 @@ import { fileURLToPath } from 'url';
 
 
 export default defineConfig({
-    base: '/Vaibhav-s-Portfolio/',
+    base: '/Divya-s-Portfolio/',
   plugins: [react(), tailwindcss()],
+  server: {
+    watch: {
+      ignored: ['**/project_vedio/**'],
+    },
+  },
     resolve: {
       alias: {
           '#components': resolve(dirname(fileURLToPath(import.meta.url)), 'src/components'),

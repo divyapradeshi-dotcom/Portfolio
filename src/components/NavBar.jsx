@@ -9,7 +9,7 @@ const NavBar = () => {
 
     return (
         <nav><div>
-            <p className="font-bold">Vaibhav's Portfolio</p>
+            <p className="font-bold">Divya's Portfolio</p>
             <ul>
                 {navLinks.map(({ id, name , type}) => (
                     <li key={ id } onClick={ () => openWindow(type) }>

@@ -80,31 +80,27 @@ const dockApps = [
 const techStack = [
     {
         category: "Languages",
-        items: ["Dart", "JavaScript", "Python"],
+        items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"],
     },
     {
-        category: "Frontend",
-        items: ["React.js", "Next.js"],
+        category: "Frontend Development",
+        items: ["React.js", "Next.js", "Tailwind CSS", "Astro"],
     },
     {
-        category: "Mobile",
-        items: ["Flutter", "React Native"],
+        category: "Backend Development",
+        items: ["FastAPI", "Node.js", "REST APIs"],
     },
     {
-        category: "Styling",
-        items: ["Tailwind CSS"],
+        category: "AI/ML",
+        items: ["Machine Learning", "Natural Language Processing (NLP)", "Generative AI", "Large Language Models (LLMs)"],
     },
     {
-        category: "Backend",
-        items: ["Node.js", "Express.js"],
+        category: "Databases",
+        items: ["PostgreSQL", "MySQL", "Firebase"],
     },
     {
-        category: "Cloud",
-        items: ["Firebase", "Supabase"],
-    },
-    {
-        category: "Tools",
-        items: ["Git", "GitHub", "Figma"],
+        category: "Tools & Technologies",
+        items: ["Git", "GitHub", "Docker", "Postman"],
     },
 ];
 
@@ -115,28 +111,28 @@ const socials = [
         text: "GitHub",
         icon: asset("/icons/github.svg"),
         bg: "#24292e",
-        link: "https://github.com/Vaibhav5771",
+        link: "https://github.com/divyapradeshi-dotcom",
     },
     {
         id: 2,
         text: "LinkedIn",
         icon: asset("/icons/linkedin.svg"),
         bg: "#0a66c2",
-        link: "https://www.linkedin.com/in/vaibhavpardeshi21",
+        link: "https://www.linkedin.com/in/divya-pradeshi-a676a6330",
     },
     {
         id: 3,
         text: "Instagram",
         icon: asset("/icons/instagram.svg"),
         bg: "#e1306c",
-        link: "https://www.instagram.com/vaibhxv.57",
+        link: "https://www.instagram.com/_.divyaa.x._/",
     },
     {
         id: 4,
         text: "Email",
         icon: asset("/icons/mail.svg"),
         bg: "#6b7280",
-        link: "mailto:vaibhavpardeshi190@gmail.com",
+        link: "mailto:divyapradeshi@gmail.com",
     },
 ];
 
@@ -180,44 +176,49 @@ const gallery = [
     },
     {
         id: 3,
-        img: asset("/images/gal3.png"),
-    },
-    {
-        id: 4,
-        img: asset("/images/gal4.png"),
+        img: asset("/images/Divya1.jpeg"),
     },
 ];
 
 const videos = [
     {
         id: 1,
+        title: "KIX",
+        videoSrc: asset("/project_vedio/Video Project.mp4"),
+        thumbnail: asset("/project_vedio/kiz.png"),
+        description: "A 3D sneaker shopping platform demo featuring immersive customization and a complete commerce experience.",
+    },
+    {
+        id: 2,
+        title: "Clarivo",
+        videoSrc: asset("/project_vedio/Video Project 1.mp4"),
+        thumbnail: asset("/project_vedio/Clarivo.png"),
+        description: "An AI-powered text-to-SQL platform demo covering natural-language queries and clarification flows.",
+    },
+    {
+        id: 3,
+        title: "Muse",
+        videoSrc: asset("/project_vedio/Video Project 2.mp4"),
+        thumbnail: asset("/project_vedio/muse.png"),
+        description: "An AI product advertisement studio demo for generating, refining, resizing, and downloading ad creatives.",
+    },
+    {
+        id: 4,
         title: "Drift Academy (G-Sap)",
         youtubeId: "wVpnXJbTWoE",
         description: " Drift Academy, a Hoonigan-inspired web app built with React and Vite! This dynamic site showcases a drifting academy and accessories store, complete with slick GSAP animations and a responsive design that brings the car culture vibe to life.",
     },
     {
-        id: 2,
-        title: "Clone",
-        youtubeId: "XlreyxaUylQ",
-        description: "The working MPV of Clone Photocopying Printing Platform tested using Android and Windows with real printing devices.",
-    },
-    {
-        id: 3,
+        id: 6,
         title: "MacBook Pro Website",
         youtubeId: "NwJEKzHBrZY",
         description: "Developed a fully responsive MacBook Pro website replica using React, Tailwind CSS, and GSAP. Implemented smooth scroll animations, interactive UI elements, and Apple-inspired minimal design for a polished and high-performance web experience",
     },
     {
-        id: 4,
+        id: 7,
         title: "SkillMeter",
         youtubeId: "yr8go9OkBKg",
         description: "Built an AI-powered web app that analyzes resumes and provides instant, data-driven feedback. It compares resumes against job descriptions to highlight strengths, missing keywords, and skill gaps, helping users optimize their resumes for better job matches.",
-    },
-    {
-        id: 5,
-        title: "SkillSync",
-        youtubeId: "oj6-aHjwRRM",
-        description: "Skill Sync – The real-time skill-sharing platform where experts teach and learners practice together instantly. Video calls and chat– all in one place. Built with Flutter, Firebase & Agora SDK. Available on Web + Android.",
     },
 ];
 
@@ -239,69 +240,6 @@ const WORK_LOCATION = {
     icon: asset("/icons/work.svg"),
     kind: "folder",
     children: [
-        {
-            id: 5,
-            name: "Clone",
-            icon: asset("/images/folder.png"),
-            kind: "folder",
-            position: "top-10 left-1",
-            windowPosition: "top-[5vh] left-8",
-            children: [
-                {
-                    id: 1,
-                    name: "clone.txt",
-                    icon: asset("/images/txt.png"),
-                    kind: "file",
-                    fileType: "txt",
-                    position: "top-10 left-1",
-                    description: [
-                        "Clone is a smart printing marketplace that modernizes traditional photocopy shops by enabling fully remote, contactless document printing.",
-                        "Users can upload documents, customize print preferences using natural language, and send jobs directly to nearby shops without physically visiting.",
-                        "The platform features real-time shop discovery with live wait times, pricing, and printer capabilities, creating a seamless and transparent experience.",
-                        "Shop owners receive automated print jobs on a Windows dashboard, where tasks are queued, managed, and processed without manual intervention.",
-                        "Built with Flutter and Firebase, Clone ensures real-time updates, secure authentication, temporary encrypted storage, and a scalable backend.",
-                        "Integrated UPI payments and QR-based pickup make the entire workflow fast, private, and completely contactless.",
-                        "Clone reimagines a 100-year-old industry into a modern, efficient ecosystem and is currently in MVP stage, ready for pilot testing in Pune."
-                    ]
-                },
-                {
-                    id: 2,
-                    name: "clone.com",
-                    icon: asset("/images/youtube.png"),
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://youtu.be/XlreyxaUylQ",
-                    position: "top-10 left-40",
-                },
-                {
-                    id: 4,
-                    name: "clone.png",
-                    icon: asset("/images/image.png"),
-                    kind: "file",
-                    fileType: "img",
-                    position: "top-10 left-80",
-                    imageUrl: asset("/images/project-1.png"),
-                },
-                {
-                    id: 5,
-                    name: "Design.fig",
-                    icon: asset("/images/figma.png"),
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://www.figma.com/design/PzJP5rWDydGrnR1Tz9nAHx/Clone-Ver-2.0?t=Ge4f51USd1xOhCvg-1",
-                    position: "top-50 left-1",
-                },
-                {
-                    id: 6,
-                    name: "Idea.fig",
-                    icon: asset("/images/figma.png"),
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://www.figma.com/design/p7gznTrl221RHAwNPZuObp/Pitch-Deck?node-id=0-1&t=9IqL6GcTVg7vpOHU-1",
-                    position: "top-50 left-40",
-                },
-            ],
-        },
         {
             id: 6,
             name: "CVAnalyzer",
@@ -341,58 +279,6 @@ const WORK_LOCATION = {
                     fileType: "img",
                     position: "top-50 left-1",
                     imageUrl: asset("/images/project-2.png"),
-                },
-            ],
-        },
-        {
-            id: 7,
-            name: "SkillSync",
-            icon: asset("/images/folder.png"),
-            kind: "folder",
-            position: "top-10 left-80",
-            windowPosition: "top-[36vh] left-8",
-            children: [
-                {
-                    id: 1,
-                    name: "SkillSync.txt",
-                    icon: asset("/images/txt.png"),
-                    kind: "file",
-                    fileType: "txt",
-                    position: "top-10 left-1",
-                    description: [
-                        "Skill Sync is a real-time skill-sharing platform where experts teach and learners practice together instantly through live interaction.",
-                        "Instead of pre-recorded courses, it enables dynamic one-on-one or group sessions using integrated video calls and chat.",
-                        "Users can seamlessly connect, communicate, and collaborate in real time, making learning more practical and engaging.",
-                        "Think of it like a live classroom in your pocket—where teaching and learning happen simultaneously, anytime, anywhere.",
-                        "Built with Flutter, Firebase, and Agora SDK, it delivers smooth cross-platform performance on both web and Android with real-time communication capabilities."
-                    ]
-                },
-                {
-                    id: 2,
-                    name: "SkillSync.com",
-                    icon: asset("/images/youtube.png"),
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://youtu.be/oj6-aHjwRRM",
-                    position: "top-10 left-40",
-                },
-                {
-                    id: 4,
-                    name: "skill-sync.png",
-                    icon: asset("/images/image.png"),
-                    kind: "file",
-                    fileType: "img",
-                    position: "top-50 left-1",
-                    imageUrl: asset("/images/project-3.png"),
-                },
-                {
-                    id: 5,
-                    name: "Design.fig",
-                    icon: asset("/images/figma.png"),
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://www.figma.com/design/VDXJtBM9ReYU4FTuOE39a3/SkillSync?node-id=0-1&t=cICRpu3Uw5V76Bj5-1",
-                    position: "top-50 left-40",
                 },
             ],
         },
@@ -460,50 +346,6 @@ const WORK_LOCATION = {
                 },
             ],
         },
-        {
-            id: 9,
-            name: "SarkariRunner",
-            icon: asset("/images/folder.png"),
-            kind: "folder",
-            position: "top-50 left-1",
-            windowPosition: "top-[69vh] left-5",
-            children: [
-                {
-                    id: 1,
-                    name: "SarkariRunner.txt",
-                    icon: asset("/images/txt.png"),
-                    kind: "file",
-                    fileType: "txt",
-                    position: "top-10 left-1",
-                    description: [
-                        "Sarkari Runner is a platform that helps people get government documents from their hometown without the need to travel.",
-                        "Instead of standing in long queues or relying on unverified local agents, users can remotely connect with trusted and verified agents who handle the entire process on their behalf.",
-                        "The platform enables users to post tasks, receive bids from agents, track progress with real-time updates, and pay securely through an escrow system.",
-                        "Agents upload proof at every step, ensuring transparency and trust while customers stay informed throughout the process.",
-                        "Think of it as your personal government errand assistant—making paperwork fast, reliable, and completely remote.",
-                        "Built with Flutter, React, and Supabase, it delivers a seamless multi-platform experience with secure data handling and real-time communication."
-                    ]
-                },
-                {
-                    id: 3,
-                    name: "skill-sync.png",
-                    icon: asset("/images/image.png"),
-                    kind: "file",
-                    fileType: "img",
-                    position: "top-50 left-1",
-                    imageUrl: asset("/images/sarkarirunner.png"),
-                },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: asset("/images/figma.png"),
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://www.figma.com/design/dWR168CaBLY2rsp8GIaJoQ/Sarkari-Runner?node-id=0-1&t=tjhv39a9wvApFPAP-1",
-                    position: "top-10 left-40",
-                },
-            ],
-        },
     ],
 };
 
@@ -515,15 +357,6 @@ const ABOUT_LOCATION = {
     kind: "folder",
     children: [
         {
-            id: 1,
-            name: "me.png",
-            icon: asset("/images/image.png"),
-            kind: "file",
-            fileType: "img",
-            position: "top-10 left-1",
-            imageUrl: asset("/images/vaibhav.jpg"),
-        },
-        {
             id: 4,
             name: "about-me.txt",
             icon: asset("/images/txt.png"),
@@ -531,9 +364,8 @@ const ABOUT_LOCATION = {
             fileType: "txt",
             position: "top-10 left-40",
             subtitle: "Meet the Developer Behind the Code",
-            image: asset("/images/gal3.png"),
             description: [
-                "Hey! I'm Vaibhav 👋, a developer who enjoys building clean, fast, and interactive web and mobile experiences that actually work well.",
+                "Hey! I'm Divya 👋, a developer who enjoys building clean, fast, and interactive web and mobile experiences that actually work well.",
                 "I specialize in Flutter, React, and JavaScript—and I love making interfaces feel smooth, responsive, and intuitive.",
                 "I'm big on clean UI, solid UX, and writing code that doesn't require a debugging expedition to understand.",
                 "Outside of dev work, you'll find me fine-tuning layouts late at night, experimenting with animations, or convincing myself that the next tech purchase is totally justified 😅",
@@ -587,6 +419,14 @@ const TRASH_LOCATION = {
         },
     ],
 };
+
+export const projectCategories = [
+    { id: "category-full-stack", name: "Full Stack", type: "project-category", icon: asset("/images/folder.png"), position: "top-10 left-1", windowPosition: "top-[12vh] left-8" },
+    { id: "category-ai-ml", name: "AI/ML", type: "project-category", icon: asset("/images/folder.png"), position: "top-10 left-32", windowPosition: "top-[12vh] left-32" },
+    { id: "category-web", name: "Web", type: "project-category", icon: asset("/images/folder.png"), position: "top-10 left-[16rem]", windowPosition: "top-[12vh] left-[19rem]" },
+    { id: "category-mobile", name: "Mobile", type: "project-category", icon: asset("/images/folder.png"), position: "top-10 left-[24rem]", windowPosition: "top-[32vh] left-8" },
+    { id: "category-desktop", name: "Desktop", type: "project-category", icon: asset("/images/folder.png"), position: "top-10 left-[32rem]", windowPosition: "top-[32vh] left-32" },
+];
 
 export const locations = {
     work: WORK_LOCATION,

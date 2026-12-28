@@ -8,7 +8,7 @@ const TextFile = () => {
 
     if (!data) return null;
 
-    const { name, image, subtitle, description, features, techStack, status } = data;
+    const { name, image, subtitle, description, features, techStack, status, liveUrl, githubUrl } = data;
 
     return (
         <>
@@ -65,6 +65,17 @@ const TextFile = () => {
                                 <span key={idx} className="txtfile-tag">{tech}</span>
                             ))}
                         </div>
+                    </div>
+                )}
+
+                {(liveUrl || githubUrl) && (
+                    <div className="txtfile-actions">
+                        {githubUrl && (
+                            <a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+                        )}
+                        {liveUrl && (
+                            <a href={liveUrl} target="_blank" rel="noreferrer">Live Demo</a>
+                        )}
                     </div>
                 )}
 

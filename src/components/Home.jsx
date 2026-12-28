@@ -1,15 +1,12 @@
 import React from "react";
 import gsap from "gsap";
-import { locations } from "#constants/index.js";
-import clsx from "clsx";
+import { projectCategories } from "#constants/index.js";
 import { useGSAP } from "@gsap/react";
 import { Draggable } from "gsap/Draggable";
 import useWindowStore from "../../store/window.js";
 import useLocationStore from "../../store/location.js";
 
 gsap.registerPlugin(Draggable);
-
-const projects = locations.work?.children ?? [];
 
 const Home = () => {
     const { setActiveLocation } = useLocationStore();
@@ -27,10 +24,10 @@ const Home = () => {
     return (
         <section id="home">
             <ul>
-                {projects.map((project) => (
+                {projectCategories.map((project) => (
                     <li
                         key={project.id}
-                        className={clsx("group folder", project.windowPosition)}
+                        className="group folder"
                         onClick={() => handleOpenProjectFinder(project)}
                     >
                         <img src={`${import.meta.env.BASE_URL}images/folder.png`} alt={project.name} />

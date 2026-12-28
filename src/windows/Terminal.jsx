@@ -1,9 +1,27 @@
 import WindowWrapper from "#hoc/windowWrapper.jsx";
 import { techStack } from "#constants/index.js";
-import { Check, Flag } from "lucide-react";
+import {
+    BrainCircuit,
+    Check,
+    Code2,
+    Database,
+    LayoutTemplate,
+    Server,
+    Wrench,
+    Flag,
+} from "lucide-react";
 import {WindowControls} from "#components/index.js";
 
 const Terminal = () => {
+    const categoryIcons = {
+        "Languages": Code2,
+        "Frontend Development": LayoutTemplate,
+        "Backend Development": Server,
+        "AI/ML": BrainCircuit,
+        "Databases": Database,
+        "Tools & Technologies": Wrench,
+    };
+
     return (
         <>
             <div id="window-header">
@@ -13,42 +31,34 @@ const Terminal = () => {
 
             <div className="techstack">
                 <p>
-                    <span className="font-bold">Vaibhav :) </span>
+                    <span className="font-bold">Divya :) </span>
                     My Tech Stack
                 </p>
 
-                {/* header row */}
-                <div className="label flex gap-8 font-semibold mb-2">
-                    <p className="w-32">Category</p>
-                    <p>Technologies</p>
-                </div>
-
-                {/* content */}
-                <ul className="content space-y-3">
-                    {techStack.map(({ category, items }) => (
-                        <li key={category} className="flex gap-4 items-start">
-                            <Check className="check mt-1" size={18} />
-
-                            <div className="flex gap-8">
-                                <h3 className="w-32">{category}</h3>
-                                <p>
-                                    {items.map((item, i) => (
-                                        <span key={item}>
-                      {item}
-                                            {i < items.length - 1 && ", "}
-                    </span>
+                <div className="skills-grid">
+                    {techStack.map(({ category, items }) => {
+                        const CategoryIcon = categoryIcons[category];
+                        return (
+                            <article className="skill-card" key={category}>
+                                <h3>
+                                    <CategoryIcon size={18} aria-hidden="true" />
+                                    {category}
+                                </h3>
+                                <div className="skill-items">
+                                    {items.map((item) => (
+                                        <span key={item}>{item}</span>
                                     ))}
-                                </p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
 
                 {/* footer */}
                 <div className="footnote mt-4 text-sm">
                     <p className="flex items-center gap-2">
                         <Check size={16} />
-                        7 of 7 stacks loaded successfully (100%)
+                        6 of 6 stacks loaded successfully (100%)
                     </p>
 
                     <p className="flex items-center gap-2 text-black">

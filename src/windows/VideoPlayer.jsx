@@ -20,9 +20,11 @@ const VideoPlayer = () => {
     const current = videos[index];
 
     // autoplay=1 only when window is open, otherwise src has no autoplay
-    const embedUrl = isOpen
-        ? `https://www.youtube.com/embed/${current.youtubeId}?autoplay=1&rel=0&modestbranding=1&color=white`
-        : `https://www.youtube.com/embed/${current.youtubeId}?autoplay=0&rel=0&modestbranding=1&color=white`;
+    const embedUrl = current.youtubeId
+        ? (isOpen
+            ? `https://www.youtube.com/embed/${current.youtubeId}?autoplay=1&rel=0&modestbranding=1&color=white`
+            : `https://www.youtube.com/embed/${current.youtubeId}?autoplay=0&rel=0&modestbranding=1&color=white`)
+        : null;
 
     // Auto-scroll thumbnail strip to keep active thumb visible
     useEffect(() => {
@@ -48,13 +50,24 @@ const VideoPlayer = () => {
 
             {/* ── YouTube iFrame ── */}
             <div className="video-frame-wrapper" style={{ width: isExpanded ? "900px" : "680px" }}>
-                <iframe
-                    key={`${current.youtubeId}-${isOpen}`}
-                    src={embedUrl}
-                    title={current.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                />
+                {current.videoSrc ? (
+                    <video
+                        key={current.videoSrc}
+                        src={current.videoSrc}
+                        controls
+                        playsInline
+                        autoPlay={isOpen}
+                        poster={current.thumbnail}
+                    />
+                ) : (
+                    <iframe
+                        key={`${current.youtubeId}-${isOpen}`}
+                        src={embedUrl}
+                        title={current.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                    />
+                )}
             </div>
 
             {/* ── Description ── */}
@@ -77,7 +90,7 @@ const VideoPlayer = () => {
                         >
                             <div className="video-thumb-img-wrap">
                                 <img
-                                    src={`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`}
+                                    src={v.thumbnail || `https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`}
                                     alt={v.title}
                                 />
                                 {i === index && <div className="video-thumb-highlight" />}

@@ -110,7 +110,7 @@ body {
         @apply flex gap-2;
 
         .close {
-            @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+            @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer border-0 p-0;
         }
 
         .minimize {
@@ -180,26 +180,28 @@ body {
         .techstack {
             @apply text-sm font-roboto p-5;
 
-            .label {
-                @apply flex items-center ms-10 mt-7;
+            .skills-grid {
+                @apply grid grid-cols-2 gap-3 mt-5;
             }
 
-            .content {
-                @apply py-5 my-5 border-y border-dashed space-y-1;
+            .skill-card {
+                @apply rounded-xl border border-gray-200 bg-gray-50 p-4 transition-all duration-300;
+            }
 
-                li {
-                    .check {
-                        @apply text-[#00A154] w-5;
-                    }
+            .skill-card:hover {
+                @apply -translate-y-1 border-green-300 bg-white shadow-lg;
+            }
 
-                    h3 {
-                        @apply font-semibold text-[#00A154] w-32 ms-5;
-                    }
+            .skill-card h3 {
+                @apply flex items-center gap-2 font-semibold text-[#00A154] mb-3;
+            }
 
-                    ul {
-                        @apply flex items-center gap-3;
-                    }
-                }
+            .skill-items {
+                @apply flex flex-wrap gap-2;
+            }
+
+            .skill-items span {
+                @apply rounded-full bg-white border border-gray-200 px-2.5 py-1 text-xs text-gray-700;
             }
 
             .footnote {
@@ -225,6 +227,14 @@ body {
 
         h3 {
             @apply text-xl font-semibold;
+        }
+
+        .contact-details {
+            @apply flex flex-col gap-2;
+        }
+
+        .contact-details a {
+            @apply text-gray-700 break-all;
         }
 
         ul {
@@ -305,12 +315,44 @@ body {
     }
 
     #resume {
-        @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        @apply w-[520px] max-w-[calc(100vw-2rem)] h-fit absolute top-16 left-1/2 -translate-x-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
         #window-header {
             h2 {
                 @apply font-bold text-sm text-center flex-1;
             }
+        }
+
+        .resume-list {
+            @apply grid gap-3 p-4;
+        }
+
+        .resume-card {
+            @apply flex items-center justify-between gap-4 rounded-xl border border-gray-200 p-4 transition-all duration-300;
+        }
+
+        .resume-card:hover {
+            @apply -translate-y-0.5 border-blue-200 shadow-md;
+        }
+
+        .resume-card h3 {
+            @apply font-semibold text-gray-900 mb-1;
+        }
+
+        .resume-card p {
+            @apply text-xs text-gray-500 max-w-72;
+        }
+
+        .resume-actions {
+            @apply flex flex-col gap-2 flex-none;
+        }
+
+        .resume-actions a {
+            @apply flex items-center justify-center gap-1.5 rounded-md bg-gray-900 px-3 py-2 text-xs font-medium text-white hover:bg-blue-600 transition-colors;
+        }
+
+        .resume-actions a:last-child {
+            @apply bg-blue-600 hover:bg-blue-700;
         }
     }
 
@@ -358,6 +400,43 @@ body {
                     @apply text-sm text-center font-medium w-40;
                 }
             }
+        }
+
+        .project-browser {
+            @apply flex-1 min-w-0 bg-white p-4 overflow-y-auto;
+            max-height: calc(70vh - 55px);
+        }
+
+        .project-back {
+            @apply mb-4 rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600 cursor-pointer transition-colors;
+        }
+
+        .project-back:hover {
+            @apply border-blue-300 bg-blue-50 text-blue-700;
+        }
+
+        .project-folder-heading {
+            @apply mb-5 text-sm font-semibold text-gray-800;
+        }
+
+        .project-folder-grid {
+            @apply grid grid-cols-3 gap-x-5 gap-y-7;
+        }
+
+        .project-folder {
+            @apply flex min-w-0 flex-col items-center gap-2 border-none bg-transparent cursor-pointer text-gray-700;
+        }
+
+        .project-folder img {
+            @apply w-20 h-16 object-contain transition-transform duration-200;
+        }
+
+        .project-folder:hover img {
+            @apply scale-105;
+        }
+
+        .project-folder span {
+            @apply max-w-28 truncate text-sm font-medium text-gray-800;
         }
     }
 
@@ -448,6 +527,71 @@ body {
         @apply right-4;
     }
 
+    @media (max-width: 640px) {
+        #terminal {
+            @apply w-[calc(100vw-2rem)] left-4;
+            top: 5rem;
+        }
+
+        #terminal .skills-grid {
+            @apply grid-cols-1 max-h-[65vh] overflow-y-auto;
+        }
+
+        #contact {
+            @apply max-w-[calc(100vw-2rem)] left-4;
+            top: 5rem;
+        }
+
+        #contact ul {
+            @apply flex-wrap;
+        }
+
+        #resume {
+            @apply w-[calc(100vw-2rem)] top-20;
+        }
+
+        #resume .resume-card {
+            @apply items-start flex-col;
+        }
+
+        #resume .resume-actions {
+            @apply w-full;
+        }
+
+        #gallery {
+            @apply w-[calc(100vw-2rem)] h-[75vh] left-4;
+            top: 4rem;
+        }
+
+        #gallery .gallery-viewer {
+            height: calc(75vh - 55px);
+        }
+
+        #finder {
+            @apply w-[calc(100vw-2rem)] h-[75vh] left-4 top-20;
+        }
+
+        #finder .sidebar {
+            @apply w-36 p-3;
+        }
+
+        #finder .project-browser {
+            max-height: calc(75vh - 55px);
+        }
+
+        #finder .project-folder-grid {
+            @apply grid-cols-2 gap-x-3;
+        }
+
+        #txtfile {
+            @apply w-[calc(100vw-2rem)] right-4 top-20;
+        }
+
+        #video {
+            @apply w-[calc(100vw-2rem)] left-4 top-20;
+        }
+    }
+
     #window-header h2 {
         @apply font-bold text-sm text-center flex-1;
     }
@@ -520,6 +664,22 @@ body {
             @apply text-[11px] font-medium px-2.5 py-1 rounded-md
             bg-gray-100 text-gray-600 border border-gray-200;
         }
+
+        .txtfile-actions {
+            @apply flex gap-2 px-5 pb-5 pt-1;
+
+            a {
+                @apply rounded-md bg-gray-900 px-3 py-2 text-xs font-semibold text-white no-underline transition-colors;
+            }
+
+            a:last-child {
+                @apply bg-blue-600;
+            }
+
+            a:hover {
+                @apply bg-blue-700;
+            }
+        }
     }
 
     #imgfile {
@@ -573,6 +733,10 @@ body {
 
             iframe {
                 @apply absolute inset-0 w-full h-full border-none block;
+            }
+
+            video {
+                @apply absolute inset-0 w-full h-full object-contain border-none block bg-black;
             }
         }
 
@@ -667,11 +831,13 @@ body {
         @apply relative z-0 max-sm:hidden;
 
         ul {
+            @apply absolute top-10 left-8 z-0 flex flex-col items-start gap-5;
+
             li {
-                @apply absolute z-0 select-none flex items-center flex-col;
+                @apply relative z-0 select-none flex items-center flex-col;
 
                 img {
-                    @apply group-hover:bg-gray-950/10 p-1 rounded-md;
+                    @apply w-20 h-16 object-contain group-hover:bg-gray-950/10 p-1 rounded-md;
                 }
 
                 p {

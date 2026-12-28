@@ -12,24 +12,19 @@ const Contact = () => {
             </div>
 
             <div className="p-5 space-y-5">
-                <img
-                    src={`${import.meta.env.BASE_URL}images/vaibhav.jpg`}
-                    alt="Vaibhav Pardeshi"
-                    className="w-20 rounded-full"
-                />
-
                 <h3>Let’s Connect</h3>
-                <p>
-                    Have an idea, a project, or something to fix?
-                    I’d love to hear from you.
-                </p>
 
-                <a
-                    href="mailto:vaibhavpardeshi190@gmail.com"
-                    className="font-mono text-sm hover:underline inline-block"
-                >
-                    vaibhavpardeshi190@gmail.com
-                </a>
+                <div className="contact-details">
+                    <a href="tel:8080374156" className="font-mono text-sm hover:underline">
+                        <strong>Phone:</strong> 8080374156
+                    </a>
+                    <a href="mailto:divyapradeshi@gmail.com" className="font-mono text-sm hover:underline">
+                        <strong>Email:</strong> divyapradeshi@gmail.com
+                    </a>
+                    <a href="mailto:divya.s.pardeshi@cumminscollege.in" className="font-mono text-sm hover:underline">
+                        <strong>College Email:</strong> divya.s.pardeshi@cumminscollege.in
+                    </a>
+                </div>
 
                 <ul>
                     {socials.map(({ id, bg, link, icon, text }) => (
