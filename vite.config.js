@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 
 
 export default defineConfig({
-    base: '/Divya-s-Portfolio/',
+    base: '/Portfolio/',
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
